@@ -1,64 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @layer base {
   :root {
-    --background: 240 10% 6%;
+    --background: 240 10% 5%;
     --foreground: 0 0% 96%;
 
-    --card: 240 8% 12%;
+    --card: 240 8% 10%;
     --card-foreground: 0 0% 96%;
 
-    --popover: 240 8% 12%;
+    --popover: 240 8% 10%;
     --popover-foreground: 0 0% 96%;
 
-    --primary: 16 90% 65%;
-    --primary-foreground: 240 10% 6%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 240 10% 4%;
 
-    --secondary: 240 6% 18%;
-    --secondary-foreground: 0 0% 85%;
+    --secondary: 240 6% 16%;
+    --secondary-foreground: 0 0% 80%;
 
-    --muted: 240 5% 22%;
-    --muted-foreground: 240 5% 55%;
+    --muted: 240 5% 20%;
+    --muted-foreground: 240 5% 50%;
 
-    --accent: 160 60% 50%;
-    --accent-foreground: 240 10% 6%;
+    --accent: 271 81% 60%;
+    --accent-foreground: 0 0% 96%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 96%;
 
-    --border: 240 6% 20%;
-    --input: 240 6% 20%;
-    --ring: 16 90% 65%;
+    --border: 240 6% 16%;
+    --input: 240 6% 16%;
+    --ring: 217 91% 60%;
 
     --radius: 1rem;
 
-    --glass: 240 8% 14%;
-    --glass-border: 240 6% 24%;
-    --scene-badge: 160 60% 50%;
-
-    --sidebar-background: 240 10% 6%;
+    --sidebar-background: 240 10% 5%;
     --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 16 90% 65%;
-    --sidebar-primary-foreground: 240 10% 6%;
-    --sidebar-accent: 240 6% 18%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 240 6% 16%;
     --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 240 6% 20%;
-    --sidebar-ring: 16 90% 65%;
+    --sidebar-border: 240 6% 16%;
+    --sidebar-ring: 217 91% 60%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -66,82 +68,33 @@
 
 @layer components {
   .glass-panel {
-    background: hsla(var(--glass), 0.7);
+    background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(24px) saturate(1.4);
     -webkit-backdrop-filter: blur(24px) saturate(1.4);
-    border: 1px solid hsla(var(--glass-border), 0.4);
-  }
-
-  .scene-badge {
-    background: hsla(var(--scene-badge), 0.15);
-    color: hsl(var(--scene-badge));
-    border: 1px solid hsla(var(--scene-badge), 0.3);
-  }
-
-  .pose-card {
-    @apply glass-panel rounded-2xl p-3 cursor-pointer transition-all duration-300 ease-out;
-  }
-
-  .pose-card:active {
-    transform: scale(0.96);
-  }
-
-  .pose-card-selected {
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 20px hsla(var(--primary), 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .capture-btn {
     @apply rounded-full transition-all duration-150;
-    background: hsl(var(--foreground));
-    box-shadow: 0 0 0 4px hsla(var(--foreground), 0.3);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
   }
 
   .capture-btn:active {
-    transform: scale(0.92);
-    box-shadow: 0 0 0 6px hsla(var(--primary), 0.5);
-  }
-
-  .framing-guide {
-    border: 2px dashed hsla(var(--foreground), 0.25);
-    border-radius: 1rem;
+    transform: scale(0.91);
   }
 }
 
-@layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .animate-slide-up {
-    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .animate-pulse-soft {
-    animation: pulseSoft 3s ease-in-out infinite;
-  }
+/* Hide scrollbars */
+.overflow-x-auto::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar {
+  display: none;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; filter: blur(4px); }
-  to { opacity: 1; filter: blur(0); }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulseSoft {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.4; }
+/* Performance: reduce blur on mobile */
+@media (max-width: 480px) {
+  .glass-panel {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
 }
