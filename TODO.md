@@ -1,0 +1,1 @@
+# Task: Push pose-perfect files to camera_pose GitHub repo&#10;&#10;- [x] 1. Update git remote origin to https://github.com/Harikrishnan3020/camera_pose.git&#10;- [x] 2. Push main branch with force (target empty)&#10;- [x] 3. Verify push and complete
